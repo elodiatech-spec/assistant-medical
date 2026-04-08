@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Formation AM · Chapitre 1 · Enjeux Sanitaires en Martinique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --teal: #0e8c8c;
+    --teal-light: #12b3b3;
+    --coral: #e85d3a;
+    --gold: #d4a017;
+    --sky: #e8f4f8;
+    --mint: #d4f0ed;
+    --text: #1a2940;
+    --muted: #6b7a8d;
+    --border: #d0dce8;
+    --white: #ffffff;
+    --danger: #c0392b;
+    --warning: #e67e22;
+    --success: #27ae60;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f0f5f9;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 40%, #0e5c6e 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .cover-bg {
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cover-wave {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: #f0f5f9;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 3rem 2.5rem;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(14,140,140,0.3);
+    border: 1px solid rgba(14,140,140,0.6);
+    color: #7ee8e8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 0.3em 0.9em;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+    color: white;
+  }
+  .cover h1 span { color: var(--teal-light); }
+  .cover p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+  }
+  .cover-meta {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 1.2rem;
+    margin-top: 0.5rem;
+  }
+  .cover-meta-item { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+  .cover-meta-item strong { color: rgba(255,255,255,0.9); display: block; font-size: 0.9rem; }
+
+  /* ===== NAV ===== */
+  .toc-bar {
+    background: var(--navy);
+    padding: 0.6rem 3rem;
+    display: flex; gap: 0; overflow-x: auto;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .toc-bar a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .toc-bar a:hover { color: var(--teal-light); background: rgba(14,140,140,0.15); }
+
+  /* ===== MAIN ===== */
+  .container { max-width: 1180px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 1.8rem; padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    background: var(--teal);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    width: 52px; height: 52px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-header .subtitle {
+    font-size: 0.9rem; color: var(--muted); margin-top: 0.2rem;
+  }
+
+  section { margin-bottom: 3.5rem; scroll-margin-top: 60px; }
+
+  /* ===== CARDS GRID ===== */
+  .cards-grid { display: grid; gap: 1.2rem; }
+  .cards-3 { grid-template-columns: repeat(3,1fr); }
+  .cards-4 { grid-template-columns: repeat(4,1fr); }
+  .cards-2 { grid-template-columns: repeat(2,1fr); }
+  @media(max-width:900px){.cards-3,.cards-4{grid-template-columns:repeat(2,1fr);}.cards-2{grid-template-columns:1fr;}}
+  @media(max-width:600px){.cards-3,.cards-4,.cards-2{grid-template-columns:1fr;}}
+
+  /* ===== STAT CARDS ===== */
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.4rem 1.2rem;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.07);
+    border-left: 4px solid var(--teal);
+    display: flex; flex-direction: column;
+  }
+  .stat-card.danger { border-left-color: var(--danger); }
+  .stat-card.warning { border-left-color: var(--warning); }
+  .stat-card.gold { border-left-color: var(--gold); }
+  .stat-card.purple { border-left-color: var(--purple); }
+  .stat-card.success { border-left-color: var(--success); }
+
+  .stat-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.4rem; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+  .stat-value .unit { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .stat-context { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.4; }
+  .stat-vs { display: inline-block; font-size: 0.75rem; background: var(--sky); color: var(--teal); padding: 0.15em 0.5em; border-radius: 3px; margin-top: 0.4rem; font-weight: 600; }
+  .stat-vs.bad { background: #fde8e4; color: var(--danger); }
+  .stat-vs.warn { background: #fef3e2; color: var(--warning); }
+
+  /* ===== CHARTS ===== */
+  .chart-box {
+    background: white;
+    border-radius: 12px;
+    padding: 1.6rem;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.07);
+    margin-bottom: 1.2rem;
+  }
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .chart-source { font-size: 0.72rem; color: var(--muted); margin-top: 0.8rem; font-style: italic; }
+  .chart-wrap { position: relative; height: 280px; }
+  .chart-wrap-sm { position: relative; height: 220px; }
+  .chart-wrap-lg { position: relative; height: 350px; }
+
+  /* ===== TWO-COL CHART LAYOUT ===== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:780px){.two-col{grid-template-columns:1fr;}}
+
+  /* ===== TABLES ===== */
+  .table-box {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.07);
+    margin-bottom: 1.2rem;
+  }
+  .table-box table { width: 100%; border-collapse: collapse; }
+  .table-box thead th {
+    background: var(--navy);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.85rem 1.1rem;
+    text-align: left;
+  }
+  .table-box tbody tr { border-bottom: 1px solid var(--border); }
+  .table-box tbody tr:last-child { border-bottom: none; }
+  .table-box tbody tr:hover { background: var(--sky); }
+  .table-box tbody td { padding: 0.7rem 1.1rem; font-size: 0.88rem; }
+  .table-box tbody td:first-child { font-weight: 600; color: var(--navy); }
+  .pill {
+    display: inline-block; padding: 0.2em 0.7em; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .pill-red { background: #fde8e4; color: #c0392b; }
+  .pill-orange { background: #fef3e2; color: #e67e22; }
+  .pill-green { background: #e4f7ec; color: #27ae60; }
+  .pill-blue { background: #e4f0fb; color: #2980b9; }
+  .pill-teal { background: var(--mint); color: var(--teal); }
+
+  /* ===== PROGRESS BARS ===== */
+  .progress-block { margin-bottom: 1rem; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.3rem; }
+  .progress-label .name { font-weight: 600; color: var(--text); }
+  .progress-label .val { font-weight: 700; color: var(--navy); font-family: 'JetBrains Mono', monospace; }
+  .progress-bar-bg { background: var(--border); border-radius: 4px; height: 12px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+  /* ===== ALERT BOX ===== */
+  .alert {
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.2rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .alert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .alert-danger { background: #fde8e4; border-left: 4px solid var(--danger); }
+  .alert-warning { background: #fef3e2; border-left: 4px solid var(--warning); }
+  .alert-info { background: #e4f0fb; border-left: 4px solid #2980b9; }
+  .alert-success { background: #e4f7ec; border-left: 4px solid var(--success); }
+  .alert-teal { background: var(--mint); border-left: 4px solid var(--teal); }
+  .alert p { font-size: 0.9rem; color: var(--text); }
+  .alert strong { color: var(--navy); }
+
+  /* ===== COMMENTARY BOX ===== */
+  .insight {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    color: white; border-radius: 12px;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .insight h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--teal-light); margin-bottom: 0.5rem; }
+  .insight p { font-size: 0.88rem; color: rgba(255,255,255,0.82); line-height: 1.7; }
+
+  /* ===== RADAR (SVG) ===== */
+  .radar-section {
+    background: white; border-radius: 12px;
+    padding: 1.6rem;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.07);
+    text-align: center;
+  }
+  .radar-section h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 1rem; }
+
+  /* ===== DIVIDER ===== */
+  .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  /* ===== SYNTHESIS ===== */
+  .synthesis-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  @media(max-width:800px){.synthesis-grid{grid-template-columns:1fr;}}
+  .synth-card {
+    border-radius: 12px; padding: 1.3rem 1.2rem;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .synth-card h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.7rem; }
+  .synth-card ul { list-style: none; padding: 0; }
+  .synth-card ul li { font-size: 0.82rem; padding: 0.25rem 0; display: flex; gap: 0.5rem; }
+  .synth-card ul li::before { content: '→'; flex-shrink: 0; }
+  .synth-card.problems h4 { color: var(--danger); }
+  .synth-card.problems ul li::before { color: var(--danger); }
+  .synth-card.challenges h4 { color: var(--warning); }
+  .synth-card.challenges ul li::before { color: var(--warning); }
+  .synth-card.actions h4 { color: var(--teal); }
+  .synth-card.actions ul li::before { color: var(--teal); }
+
+  /* ===== FOOTER ===== */
+  .guide-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+  }
+  .guide-footer strong { color: var(--teal-light); }
+
+  /* ===== ENVIRONMENTAL CARDS ===== */
+  .env-card {
+    background: white; border-radius: 12px;
+    padding: 1.4rem; border-top: 4px solid var(--teal);
+    box-shadow: 0 2px 12px rgba(13,31,60,0.07);
+  }
+  .env-card h4 { font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; font-size: 1rem; }
+  .env-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .env-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+
+  /* ===== AM ROLE CARDS ===== */
+  .role-card {
+    background: white; border-radius: 12px;
+    padding: 1.3rem; border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(13,31,60,0.06);
+  }
+  .role-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .role-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+  .role-card .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.4rem; display: block; }
+
+  .section-intro {
+    font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem; max-width: 860px; line-height: 1.75;
+    background: var(--sky); border-radius: 8px; padding: 1rem 1.3rem;
+    border-left: 3px solid var(--teal);
+  }
+
+  .tag-list { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .tag-item { background: var(--mint); color: var(--teal); font-size: 0.73rem; font-weight: 700; padding: 0.2em 0.7em; border-radius: 20px; letter-spacing: 0.05em; }
+  .tag-item.red { background: #fde8e4; color: var(--danger); }
+  .tag-item.orange { background: #fef3e2; color: var(--warning); }
+  .tag-item.purple { background: #f0e9ff; color: var(--purple); }
+
+  .note-box { background: #fffbea; border: 1px solid #f5d860; border-radius: 8px; padding: 0.9rem 1.2rem; font-size: 0.83rem; color: #7a6200; margin-top: 1rem; }
+  .note-box strong { color: #5a4500; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-content">
+    <div class="cover-badge">ElodiaTech · Formation Assistante Médicale · IDCC 1147</div>
+    <h1>Chapitre 1 — <span>Enjeux Sanitaires<br>& Profil de Santé en Martinique</span></h1>
+    <p>État des lieux basé sur des sources institutionnelles et officielles · Données chiffrées · Statistiques · Analyses · Contexte opérationnel pour l'assistante médicale</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><strong>Niveau</strong>Socle opérationnel (pré-CQP)</div>
+      <div class="cover-meta-item"><strong>Sources</strong>INSEE, Santé Publique France, ARS Martinique, CNOM</div>
+      <div class="cover-meta-item"><strong>Données</strong>2023 – 2025</div>
+      <div class="cover-meta-item"><strong>Mise à jour</strong>Avril 2026</div>
+    </div>
+  </div>
+  <div class="cover-wave"></div>
+</div>
+
+<!-- NAV -->
+<nav class="toc-bar">
+  <a href="#s1">① Démographie</a>
+  <a href="#s2">② Contexte socio-éco</a>
+  <a href="#s3">③ Maladies chroniques</a>
+  <a href="#s4">④ Offre de soins</a>
+  <a href="#s5">⑤ Environnement & risques</a>
+  <a href="#s6">⑥ Cancers & mortalité</a>
+  <a href="#s7">⑦ Accès aux soins</a>
+  <a href="#s8">⑧ Rôle de l'AM</a>
+  <a href="#s9">⑨ Synthèse</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== INTRO ===== -->
+<div class="alert alert-teal" style="margin-bottom:2rem;">
+  <div class="alert-icon">🎓</div>
+  <div>
+    <p><strong>Objectif pédagogique :</strong> Comprendre le territoire pour mieux soigner. Ce chapitre donne à l'assistante médicale en cabinet de médecine générale en Martinique les clés pour contextualiser sa pratique quotidienne : pourquoi les patients ont les pathologies qu'ils ont, pourquoi le renoncement aux soins existe, et en quoi son rôle est stratégique.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 1 : DÉMOGRAPHIE ===== -->
+<section id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div>
+      <h2>Portrait Démographique de la Martinique</h2>
+      <div class="subtitle">Population · Vieillissement · Dynamiques démographiques · Sources : INSEE 2024–2025</div>
+    </div>
+  </div>
+
+  <p class="section-intro">La Martinique présente un profil démographique unique en France : c'est <strong>la région la plus âgée du pays</strong>, avec une population en déclin continu. Pour l'assistante médicale, cela signifie une patientèle dominée par les seniors, les pathologies chroniques de l'âge et les situations de dépendance.</p>
+
+  <div class="cards-grid cards-4" style="margin-bottom:1.4rem;">
+    <div class="stat-card">
+      <div class="stat-label">Population (janv. 2025)</div>
+      <div class="stat-value">355<span class="unit"> 500</span></div>
+      <div class="stat-context">Habitants estimés au 1er janvier 2025</div>
+      <span class="stat-vs bad">−10 000 vs 2022</span>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Déclin annuel moyen</div>
+      <div class="stat-value">−0,9<span class="unit"> %/an</span></div>
+      <div class="stat-context">Sur la dernière décennie — le plus fort recul parmi les régions françaises</div>
+      <span class="stat-vs bad">5e année consécutive de baisse</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Part des 60 ans et +</div>
+      <div class="stat-value">~34<span class="unit"> %</span></div>
+      <div class="stat-context">La Martinique est la région où la part des seniors est la plus élevée de France depuis 3 ans</div>
+      <span class="stat-vs bad">N°1 France toutes régions</span>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Naissances 2024</div>
+      <div class="stat-value">2<span class="unit"> 800</span></div>
+      <div class="stat-context">vs 3 800 décès en 2024 — solde naturel négatif</div>
+      <span class="stat-vs bad">ICF : 166 enfants/100 femmes</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-box">
+      <div class="chart-title">📊 Évolution de la population martiniquaise (2015–2025)</div>
+      <div class="chart-wrap">
+        <canvas id="popChart"></canvas>
+      </div>
+      <div class="chart-source">Source : INSEE, estimations de population provisoires 2025</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🏛️ Pyramide des âges simplifiée — Martinique vs Hexagone (2023)</div>
+      <div class="chart-wrap">
+        <canvas id="ageChart"></canvas>
+      </div>
+      <div class="chart-source">Source : INSEE, recensement de la population 2020 et estimations 2023</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Analyse — Ce que cela implique pour l'AM en cabinet</h4>
+    <p>Avec 34 % de la population ayant 60 ans ou plus, la patientèle martiniquaise est structurellement vieillissante. L'assistante médicale devra régulièrement gérer des patients seniors isolés (exode des jeunes), poly-médicamentés, atteints de pathologies chroniques multiples (diabète + HTA + insuffisance rénale), avec des difficultés de mobilité, d'accès numérique (Mon Espace Santé) et parfois de compréhension. La patience, l'empathie et la pédagogie sont des compétences essentielles dans ce contexte.</p>
+  </div>
+
+  <div class="alert alert-warning">
+    <div class="alert-icon">⚠️</div>
+    <div><p><strong>Exode des jeunes :</strong> Les actifs en âge de travailler quittent l'île, laissant un territoire avec de nombreux seniors sans proche aidant. Les communes du nord et du sud connaissent un isolement croissant des personnes âgées. L'AM peut jouer un rôle de vigie sociale en identifiant ces situations lors des consultations.</p></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2 : CONTEXTE SOCIO-ÉCONOMIQUE ===== -->
+<section id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div>
+      <h2>Contexte Socio-Économique</h2>
+      <div class="subtitle">Pauvreté · Chômage · Précarité · Impact sur la santé</div>
+    </div>
+  </div>
+
+  <p class="section-intro">Les déterminants sociaux de la santé sont déterminants en Martinique : la pauvreté, le chômage et la précarité agissent directement sur l'état de santé de la population et sur le renoncement aux soins. L'AM est souvent le premier maillon de la détection des difficultés sociales.</p>
+
+  <div class="cards-grid cards-3" style="margin-bottom:1.4rem;">
+    <div class="stat-card danger">
+      <div class="stat-label">Taux de pauvreté</div>
+      <div class="stat-value">~32<span class="unit"> %</span></div>
+      <div class="stat-context">Taux de pauvreté monétaire, environ 3× supérieur à la métropole (~14%)</div>
+      <span class="stat-vs bad">45% chez les moins de 30 ans</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Taux de chômage 2024</div>
+      <div class="stat-value">12,3<span class="unit"> %</span></div>
+      <div class="stat-context">Soit +4,9 points vs la France hors Mayotte (7,4%)</div>
+      <span class="stat-vs bad">La moins touchée des DOM</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Jeunes NEET 15–29 ans</div>
+      <div class="stat-value">21<span class="unit"> %</span></div>
+      <div class="stat-context">Ni en emploi, ni en études, ni en formation — 2× la moyenne métropolitaine (12%)</div>
+      <span class="stat-vs bad">2× métropole</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-box">
+      <div class="chart-title">📊 Taux de chômage comparatif — France & DOM (2024)</div>
+      <div class="chart-wrap-sm">
+        <canvas id="chomageChart"></canvas>
+      </div>
+      <div class="chart-source">Source : INSEE, enquête emploi 2024</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">📊 Taux de pauvreté par tranche d'âge — Martinique</div>
+      <div class="chart-wrap-sm">
+        <canvas id="pauvChart"></canvas>
+      </div>
+      <div class="chart-source">Source : INSEE, Panorama de la pauvreté en Martinique, 2023</div>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicateur socio-économique</th>
+          <th>Martinique</th>
+          <th>France métropolitaine</th>
+          <th>Écart</th>
+          <th>Impact santé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Taux de chômage</td>
+          <td>12,3 %</td>
+          <td>7,4 %</td>
+          <td><span class="pill pill-red">+4,9 pts</span></td>
+          <td>Renoncement aux soins, stress chronique</td>
+        </tr>
+        <tr>
+          <td>Taux de pauvreté monétaire</td>
+          <td>~32 %</td>
+          <td>~14 %</td>
+          <td><span class="pill pill-red">×2,3</span></td>
+          <td>Barrière financière aux soins, malnutrition</td>
+        </tr>
+        <tr>
+          <td>Taux d'emploi (15–64 ans)</td>
+          <td>58,6 %</td>
+          <td>66,6 %</td>
+          <td><span class="pill pill-orange">−8 pts</span></td>
+          <td>Sédentarité, accès limité à la mutuelle</td>
+        </tr>
+        <tr>
+          <td>Jeunes NEET (15–29 ans)</td>
+          <td>21 %</td>
+          <td>12 %</td>
+          <td><span class="pill pill-red">×1,75</span></td>
+          <td>Désocialisation, conduites à risques</td>
+        </tr>
+        <tr>
+          <td>Couverture mutuelle</td>
+          <td>~88 %</td>
+          <td>~94 %</td>
+          <td><span class="pill pill-orange">−6 pts</span></td>
+          <td>Reste à charge, renoncement soins</td>
+        </tr>
+        <tr>
+          <td>Bénéficiaires CMU/CSS</td>
+          <td>~19 %</td>
+          <td>~7 %</td>
+          <td><span class="pill pill-blue">+12 pts</span></td>
+          <td>Population précaire à accompagner</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Analyse — La précarité dans le cabinet médical</h4>
+    <p>En Martinique, une part significative des patients présente des difficultés financières pouvant entraîner un renoncement aux soins. L'AM Administratif & Accès aux Droits a un rôle central : vérifier la couverture (CMU/CSS, ACS, RAC 0), orienter vers le CCAS, informer sur les aides. Dans un cabinet en QPV (Fort-de-France, Le Lamentin), la proportion de patients précaires peut atteindre 40 à 50 % de la file active.</p>
+  </div>
+</section>
+
+<!-- ===== SECTION 3 : MALADIES CHRONIQUES ===== -->
+<section id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div>
+      <h2>Maladies Chroniques — Une Épidémie Silencieuse</h2>
+      <div class="subtitle">Diabète · HTA · Obésité · Insuffisance rénale · Sources : Santé Publique France, Baromètre Santé 2024, INSEE</div>
+    </div>
+  </div>
+
+  <p class="section-intro">La Martinique est l'une des régions françaises les plus touchées par les maladies chroniques. Le diabète et l'hypertension artérielle y atteignent des prévalences 2 à 3 fois supérieures à la métropole. Ces données définissent l'essentiel de la charge médicale quotidienne dans un cabinet de médecine générale.</p>
+
+  <div class="alert alert-danger">
+    <div class="alert-icon">🚨</div>
+    <div>
+      <p><strong>Chiffre clé — Baromètre Santé 2024 (Santé Publique France) :</strong> La Martinique est parmi les territoires ayant les taux les plus élevés de diabète et d'HTA de toute la France. Le diabète touche <strong>12 % des 18–79 ans</strong>. L'HTA déclarée atteint <strong>31,5 %</strong> de la population adulte.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid cards-4" style="margin-bottom:1.4rem;">
+    <div class="stat-card danger">
+      <div class="stat-label">Diabète — Prévalence adulte</div>
+      <div class="stat-value">12<span class="unit"> %</span></div>
+      <div class="stat-context">18–79 ans (Baromètre 2024). 11,5 % auto-déclaré en 2021</div>
+      <span class="stat-vs bad">×2 vs hexagone (5,3 %)</span>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Hypertension artérielle</div>
+      <div class="stat-value">31,5<span class="unit"> %</span></div>
+      <div class="stat-context">HTA déclarée en 2021 en population adulte martiniquaise</div>
+      <span class="stat-vs bad">×1,6 vs hexagone (20 %)</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Surpoids & Obésité</div>
+      <div class="stat-value">53<span class="unit"> %</span></div>
+      <div class="stat-context">Des 15 ans et plus en 2019. Obésité seule : 20 % (femmes 25%, hommes 13%)</div>
+      <span class="stat-vs bad">vs 47 % métropole</span>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Insuffisance rénale terminale</div>
+      <div class="stat-value">&gt;1 000<span class="unit">/M hab</span></div>
+      <div class="stat-context">Personnes en dialyse pour 1 million d'habitants</div>
+      <span class="stat-vs bad">×2 vs métropole (500/M)</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-box">
+      <div class="chart-title">📊 Prévalence des maladies chroniques : Martinique vs Métropole</div>
+      <div class="chart-wrap">
+        <canvas id="chronChart"></canvas>
+      </div>
+      <div class="chart-source">Sources : Santé Publique France, INSEE, Baromètre Santé 2024, enquête KANNARI</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">📊 Diabète : incidence régionale (pour 100 000 personnes-années)</div>
+      <div class="chart-wrap">
+        <canvas id="diabChart"></canvas>
+      </div>
+      <div class="chart-source">Source : Santé Publique France — Données 2015–2017</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">📊 Profil des facteurs de risque en Martinique — % de la population adulte concernée</div>
+    <div class="chart-wrap-lg">
+      <canvas id="risqueChart"></canvas>
+    </div>
+    <div class="chart-source">Sources : INSEE Analyses Martinique, Santé Publique France, Baromètre 2024 — Données 2019–2024</div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Pathologie chronique</th>
+          <th>Martinique</th>
+          <th>Métropole</th>
+          <th>Ratio</th>
+          <th>Complications fréquentes en Martinique</th>
+          <th>Rôle de l'AM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Diabète de type 2</td>
+          <td>12 % (18–79 ans)</td>
+          <td>5,3 %</td>
+          <td><span class="pill pill-red">×2,3</span></td>
+          <td>Rétinopathie, néphropathie, amputation, dialyse</td>
+          <td>Prise de glycémie, IMC, suivi dossier, prévention ETP</td>
+        </tr>
+        <tr>
+          <td>Hypertension artérielle</td>
+          <td>31,5 %</td>
+          <td>20 %</td>
+          <td><span class="pill pill-red">×1,6</span></td>
+          <td>AVC, infarctus, insuffisance rénale</td>
+          <td>Prise de TA systématique, suivi observance</td>
+        </tr>
+        <tr>
+          <td>Obésité</td>
+          <td>20 % (adultes)</td>
+          <td>14 %</td>
+          <td><span class="pill pill-orange">×1,4</span></td>
+          <td>Arthrose, apnée du sommeil, diabète</td>
+          <td>IMC à chaque visite, orientation nutritionniste</td>
+        </tr>
+        <tr>
+          <td>Insuffisance rénale chronique</td>
+          <td>>1 000/M hab</td>
+          <td>500/M hab</td>
+          <td><span class="pill pill-red">×2</span></td>
+          <td>Dialyse, transplantation</td>
+          <td>Identifier les patients inclus dans réseau de soins (HAD, SSIAD)</td>
+        </tr>
+        <tr>
+          <td>Sédentarité (sous recommandations OMS)</td>
+          <td>83 %</td>
+          <td>69 %</td>
+          <td><span class="pill pill-orange">+14 pts</span></td>
+          <td>Aggravation de toutes les maladies chroniques</td>
+          <td>Prescription APA, information prévention</td>
+        </tr>
+        <tr>
+          <td>Personnes en ALD (affections longue durée)</td>
+          <td>Très élevé</td>
+          <td>Référence</td>
+          <td><span class="pill pill-red">Surreprésenté</span></td>
+          <td>Polypathologie fréquente</td>
+          <td>Vérifier inclusion ALD dans dossier, droits à jour</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Analyse — Les 3 pathologies clés du cabinet généraliste en Martinique</h4>
+    <p><strong>Diabète + HTA + Obésité</strong> forment la triade pathologique la plus fréquente chez la patientèle martiniquaise. Dans un cabinet de médecine générale au Lamentin, à Fort-de-France ou au Robert, l'assistante médicale réalisera systématiquement : prise de TA, pesée avec calcul d'IMC, mise à jour du dossier médical, vérification de l'observance thérapeutique et orientation vers les programmes de prévention (ETP, APA). La maîtrise de ces actes est fondamentale.</p>
+  </div>
+
+  <div class="note-box">
+    <strong>📌 À retenir pour la pratique :</strong> En Martinique, un patient diabétique sur deux est aussi hypertendu. Un patient obèse sur trois est hypertendu. La consultation de médecine générale est souvent l'unique point de contact de ces patients avec le système de santé. L'AM est garante de la qualité et de la complétude du dossier.
+  </div>
+</section>
+
+<!-- ===== SECTION 4 : OFFRE DE SOINS ===== -->
+<section id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div>
+      <h2>Offre de Soins & Démographie Médicale</h2>
+      <div class="subtitle">Densité médicale · Déserts médicaux · MSP · Sources : CNOM 2025, ARS Martinique 2023</div>
+    </div>
+  </div>
+
+  <p class="section-intro">Si la densité globale en médecins généralistes est au-dessus de la moyenne nationale, la répartition géographique est très inégale. <strong>31 communes sur 34</strong> sont classées en zone de sous-dotation médicale ou d'action complémentaire. Les spécialistes sont deux fois moins nombreux qu'en métropole.</p>
+
+  <div class="cards-grid cards-4" style="margin-bottom:1.4rem;">
+    <div class="stat-card success">
+      <div class="stat-label">Densité MG / 100k hab</div>
+      <div class="stat-value">135,8</div>
+      <div class="stat-context">Au-dessus de la moyenne nationale. Mais inégalement répartis</div>
+      <span class="stat-vs">vs 117,21 métropole</span>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Communes en désert médical</div>
+      <div class="stat-value">31<span class="unit"> /34</span></div>
+      <div class="stat-context">Classées en ZIP (zone d'intervention prioritaire) ou ZAC (action complémentaire) en 2023</div>
+      <span class="stat-vs bad">Zonage ARS oct. 2023</span>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Spécialistes — déficit</div>
+      <div class="stat-value">−25<span class="unit"> %</span></div>
+      <div class="stat-context">25 % de spécialistes en moins qu'en métropole. Cardiologues et pédiatres 2× moins nombreux</div>
+      <span class="stat-vs bad">54,7 vs 85,4/100k hab</span>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Médecins < 65 ans</div>
+      <div class="stat-value">⚠️ Faible</div>
+      <div class="stat-context">Part importante des MG approche la retraite sans relève assurée</div>
+      <span class="stat-vs warn">Crise à venir</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-box">
+      <div class="chart-title">📊 Densité de médecins généralistes — Comparaison territoriale (2025)</div>
+      <div class="chart-wrap">
+        <canvas id="densiteChart"></canvas>
+      </div>
+      <div class="chart-source">Source : CNOM Atlas de la démographie médicale 2025</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🗺️ Répartition de l'offre médicale par zone en Martinique</div>
+      <div style="padding:1rem 0;">
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🔴 Zones d'Intervention Prioritaire (ZIP)</span><span class="val">~17 communes</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%;background:var(--danger);"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🟠 Zones d'Action Complémentaire (ZAC)</span><span class="val">~14 communes</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:41%;background:var(--warning);"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🟢 Offre adaptée (Fort-de-France, Le Lamentin, Schoelcher)</span><span class="val">3 communes</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:9%;background:var(--success);"></div></div>
+        </div>
+        <div style="margin-top:1.2rem;">
+          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.6rem;"><strong>Communes historiquement sous-dotées :</strong></p>
+          <div class="tag-list">
+            <span class="tag-item red">Grand'Rivière</span>
+            <span class="tag-item red">Macouba</span>
+            <span class="tag-item red">Basse-Pointe</span>
+            <span class="tag-item red">Sainte-Anne</span>
+            <span class="tag-item orange">Le Marin</span>
+            <span class="tag-item orange">Rivière-Salée</span>
+            <span class="tag-item orange">Ducos</span>
+            <span class="tag-item orange">Le Robert</span>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:1rem;">
+          <strong>Aide à l'installation (2026) :</strong> Convention médicale 2024–2029 — aide forfaitaire de 10 000€ en ZIP et 5 000€ en ZAC, versée automatiquement à tout nouveau médecin libéral.
+        </div>
+      </div>
+      <div class="chart-source">Source : ARS Martinique, zonage médecins oct. 2023</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">ℹ️</div>
+    <div>
+      <p><strong>La MSP comme réponse au désert médical :</strong> Les Maisons de Santé Pluriprofessionnelles (MSP) comme MEDALIANS au Lamentin ou le Centre de Santé du Boulevard à Fort-de-France (QPV) sont des réponses structurelles à ce problème. L'AM travaillant en MSP évolue dans un environnement multi-disciplinaire (MG, IPA, IDE, kiné, pharmacien) qui exige une excellente coordination et communication interprofessionnelle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5 : ENVIRONNEMENT ===== -->
+<section id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div>
+      <h2>Risques Environnementaux & Pathologies Spécifiques</h2>
+      <div class="subtitle">Chlordécone · Arboviroses · Sargasses · Risques liés au territoire</div>
+    </div>
+  </div>
+
+  <p class="section-intro">La Martinique présente des risques sanitaires environnementaux spécifiques, absents ou marginaux en métropole, que toute professionnelle de santé doit connaître pour orienter correctement les patients et prendre les mesures adaptées.</p>
+
+  <div class="cards-grid cards-3" style="margin-bottom:1.4rem;">
+    <div class="env-card">
+      <div class="env-icon">☠️</div>
+      <h4>Chlordécone</h4>
+      <p>Pesticide utilisé dans les bananeraies jusqu'en 1993, il a contaminé les sols et les eaux de la Martinique et de la Guadeloupe. Toujours présent dans les organismes de la population. Classé cancérogène possible. <strong>Lien établi avec le cancer de la prostate</strong> — le plus fréquent en Martinique (surmortalité nette). L'AM doit connaître le Plan Chlordécone IV et orienter vers le dépistage.</p>
+    </div>
+    <div class="env-card" style="border-top-color: var(--warning);">
+      <div class="env-icon">🦟</div>
+      <h4>Arboviroses — Dengue, Zika, Chikungunya</h4>
+      <p>La Martinique est en zone d'endémie vectorielle permanente avec <em>Aedes aegypti</em>. Des épidémies de dengue surviennent régulièrement. <strong>Plan intégré de lutte contre les arboviroses (PILA)</strong> lancé en mars 2026 par l'ARS. L'AM participe à la veille sanitaire, à l'information des patients et aux campagnes de prévention (protection, élimination des gîtes larvaires).</p>
+    </div>
+    <div class="env-card" style="border-top-color: var(--gold);">
+      <div class="env-icon">🌿</div>
+      <h4>Sargasses</h4>
+      <p>Algues brunes envahissantes sur les côtes de la Martinique depuis 2011, en recrudescence. Lors de leur décomposition, elles libèrent du <strong>H₂S (hydrogène sulfuré) et de l'ammoniac</strong> — nocifs pour la santé (troubles respiratoires, neurologique). Les habitants des communes côtières sont particulièrement exposés. L'AM doit connaître ce risque pour les patients vivant en zone impactée.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid cards-2">
+    <div class="env-card" style="border-top-color: var(--purple);">
+      <div class="env-icon">🌀</div>
+      <h4>Cyclones & Risques naturels</h4>
+      <p>La Martinique est en zone cyclonique (juin–novembre). Les phénomènes météorologiques extrêmes peuvent provoquer des urgences sanitaires, interrompre les chaînes de soins et isoler des patients chroniques. L'AM doit connaître les procédures d'urgence du cabinet et le plan de continuité des soins.</p>
+    </div>
+    <div class="env-card" style="border-top-color: var(--teal);">
+      <div class="env-icon">🏖️</div>
+      <h4>Autres risques spécifiques</h4>
+      <p>• <strong>Brume de sable (saharienne) :</strong> Particulièrement nocive pour les asthmatiques et les patients BPCO — pics saisonniers à surveiller.<br>
+      • <strong>Exposition UV :</strong> Risques de cancers cutanés, de cataracte — prévention et dépistage.<br>
+      • <strong>Leptospirose :</strong> Maladie bactérienne liée aux eaux souillées, plus fréquente en période cyclonique.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Analyse — L'environnement comme déterminant de santé en Martinique</h4>
+    <p>Contrairement à la métropole, l'exercice médical en Martinique nécessite une conscience permanente des risques environnementaux locaux. En cabinet, l'assistante médicale doit savoir reconnaître un patient consultant pour symptômes pouvant évoquer une dengue (fièvre brutale, douleurs articulaires), connaître les consignes en cas d'alerte sargasses pour les patients respiratoires, et orienter les patients agricoles ou jardiniers vers le dépistage chlordécone. Ces connaissances font partie de son rôle de prévention ciblée.</p>
+  </div>
+</section>
+
+<!-- ===== SECTION 6 : CANCERS ===== -->
+<section id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div>
+      <h2>Cancers & Mortalité — Spécificités Martiniquaises</h2>
+      <div class="subtitle">Registre des cancers · Dépistages organisés · Sources : Santé Publique France, Registre des cancers 2024</div>
+    </div>
+  </div>
+
+  <p class="section-intro">Les cancers sont la 2ème cause de mortalité en Martinique (1ère chez les hommes). Certaines localisations présentent des spécificités marquées par rapport à la métropole. La participation aux dépistages organisés reste inférieure à la moyenne nationale.</p>
+
+  <div class="cards-grid cards-3" style="margin-bottom:1.4rem;">
+    <div class="stat-card danger">
+      <div class="stat-label">Cancer de la prostate</div>
+      <div class="stat-value">>50<span class="unit"> %</span></div>
+      <div class="stat-context">Des nouveaux cancers masculins. Surmortalité nette vs métropole. Lien avec chlordécone</div>
+      <span class="stat-vs bad">N°1 cancer homme</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Cancer du sein</div>
+      <div class="stat-value">~30<span class="unit"> %</span></div>
+      <div class="stat-context">Des cancers féminins. Dépistage organisé insuffisant</div>
+      <span class="stat-vs warn">N°1 cancer femme</span>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Nouveaux cas/an</div>
+      <div class="stat-value">~1<span class="unit"> 500</span></div>
+      <div class="stat-context">Nouveaux cas de cancer recensés chaque année en Martinique</div>
+      <span class="stat-vs">Tous types confondus</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-box">
+      <div class="chart-title">📊 Localisations cancéreuses — Martinique (estimation)</div>
+      <div class="chart-wrap">
+        <canvas id="cancerChart"></canvas>
+      </div>
+      <div class="chart-source">Source : Registre des cancers de la Martinique, Santé Publique France 2024</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">📋 Dépistages organisés — État des lieux Martinique</div>
+      <div style="padding-top:0.5rem;">
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🎗️ Cancer du sein (mammographie)</span><span class="val">~45 %</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:45%;background:var(--danger);"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🔵 Cancer colorectal (test immunologique)</span><span class="val">~38 %</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:38%;background:var(--warning);"></div></div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span class="name">🟣 Cancer du col de l'utérus (frottis)</span><span class="val">~55 %</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:55%;background:var(--gold);"></div></div>
+        </div>
+        <div class="alert alert-info" style="margin-top:1.2rem;padding:0.8rem 1rem;">
+          <div class="alert-icon" style="font-size:1rem;">ℹ️</div>
+          <div><p style="font-size:0.8rem;"><strong>Objectif national :</strong> 70 % de participation pour tous les dépistages organisés. La Martinique est significativement en dessous pour le cancer du sein et colorectal.</p></div>
+        </div>
+        <div class="alert alert-warning" style="margin-top:0.8rem;padding:0.8rem 1rem;">
+          <div class="alert-icon" style="font-size:1rem;">⚠️</div>
+          <div><p style="font-size:0.8rem;"><strong>27 % des Martiniquais de 55–74 ans</strong> n'ont jamais réalisé de dépistage du cancer colorectal (source INSEE 2019).</p></div>
+        </div>
+      </div>
+      <div class="chart-source">Sources : GIP Martinique Santé, ARS Martinique 2025</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Rôle de l'AM dans le dépistage</h4>
+    <p>L'assistante médicale est en première ligne pour identifier les patients éligibles aux dépistages organisés lors de chaque consultation. Elle doit vérifier dans le DMN si le patient est à jour, l'informer sur les programmes disponibles (mammo, test immunologique FIT, frottis cervico-vaginal), proposer la prise de rendez-vous et alimenter le carnet vaccinal. En MSP, elle participe également aux campagnes de vaccination (HPV pour prévenir le cancer du col, hépatite B).</p>
+  </div>
+</section>
+
+<!-- ===== SECTION 7 : ACCÈS AUX SOINS ===== -->
+<section id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div>
+      <h2>Accès aux Soins & Renoncement</h2>
+      <div class="subtitle">Barrières financières · Renoncement · Couverture · Sources : INSEE 2019, Baromètre Santé 2024</div>
+    </div>
+  </div>
+
+  <p class="section-intro">Un tiers des Martiniquais a renoncé aux soins en 2019, principalement pour des raisons financières. Cette réalité impacte directement la pratique du cabinet médical : les patients arrivent souvent plus tard dans l'évolution de leur maladie, avec des pathologies plus avancées.</p>
+
+  <div class="cards-grid cards-3" style="margin-bottom:1.4rem;">
+    <div class="stat-card danger">
+      <div class="stat-label">Renoncement aux soins (2019)</div>
+      <div class="stat-value">1<span class="unit">/3</span></div>
+      <div class="stat-context">Des Martiniquais de 15 ans+ ont retardé ou renoncé à des soins en 2019</div>
+      <span class="stat-vs bad">Principalement financier</span>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Santé perçue "bonne"</div>
+      <div class="stat-value">55<span class="unit"> %</span></div>
+      <div class="stat-context">Se déclarent en bonne santé en 2019, contre 71 % en France métropolitaine</div>
+      <span class="stat-vs bad">−16 pts vs métropole</span>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Couverture complémentaire</div>
+      <div class="stat-value">88<span class="unit"> %</span></div>
+      <div class="stat-context">Dont 69% mutuelle + 19% CSS/CMU. 12% sans complémentaire</div>
+      <span class="stat-vs">vs 94 % métropole</span>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">📊 Principaux freins à l'accès aux soins en Martinique (2019 — population 15 ans+)</div>
+    <div class="chart-wrap-sm">
+      <canvas id="freinsChart"></canvas>
+    </div>
+    <div class="chart-source">Source : INSEE Analyses Martinique n°46, 2021 — Enquête sur la santé 2019</div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Dispositif d'aide</th>
+          <th>Pour qui</th>
+          <th>Ce que ça couvre</th>
+          <th>Rôle de l'AM-A</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CSS (Complémentaire Santé Solidaire)</td>
+          <td>Faibles revenus (remplace CMU-C + ACS)</td>
+          <td>Complémentaire santé gratuite ou participative</td>
+          <td>Vérifier éligibilité, informer, orienter CPAM</td>
+        </tr>
+        <tr>
+          <td>RAC 0 (100 % Santé)</td>
+          <td>Tous assurés (optique, dentaire, audio)</td>
+          <td>Restes à charge nuls sur certains équipements</td>
+          <td>Informer patient sur l'offre 100% santé</td>
+        </tr>
+        <tr>
+          <td>AME (Aide Médicale de l'État)</td>
+          <td>Personnes en situation irrégulière</td>
+          <td>Soins urgents et de base</td>
+          <td>Orienter vers CPAM ou Centres de Santé</td>
+        </tr>
+        <tr>
+          <td>ALD (Affection Longue Durée)</td>
+          <td>Patients chroniques (liste 30 affections)</td>
+          <td>Soins pris en charge à 100% sur l'affection</td>
+          <td>Vérifier prise en charge ALD dans le DMN</td>
+        </tr>
+        <tr>
+          <td>CCAS (Centre Communal Action Sociale)</td>
+          <td>Populations fragiles, seniors, familles</td>
+          <td>Aides sociales, orientation, aide à domicile</td>
+          <td>Orientation et partenariat formalisé MSP</td>
+        </tr>
+        <tr>
+          <td>Mon Espace Santé</td>
+          <td>Tous les assurés sociaux</td>
+          <td>DMP, messagerie, carnet de santé numérique</td>
+          <td>Activation compte, information patient</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <h4>🔎 Analyse — L'AM administratif : un acteur anti-renoncement aux soins</h4>
+    <p>Face au renoncement aux soins, l'assistante médicale en poste administratif & accès aux droits est un acteur stratégique. Son rôle est d'identifier les patients sans couverture complémentaire, de les informer sur les dispositifs existants (CSS, RAC 0), de faire le lien avec le CCAS pour les situations de précarité complexes, et de s'assurer que les facturations (FSE, tiers payant intégral) sont correctement traitées pour éviter les avances de frais. Dans les quartiers prioritaires (QPV) de Fort-de-France ou du Lamentin, ce rôle est particulièrement critique.</p>
+  </div>
+</section>
+
+<!-- ===== SECTION 8 : RÔLE DE L'AM ===== -->
+<section id="s8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div>
+      <h2>Rôle de l'Assistante Médicale dans ce Contexte</h2>
+      <div class="subtitle">Compétences contextualisées · Missions prioritaires · Radar de positionnement</div>
+    </div>
+  </div>
+
+  <p class="section-intro">À la lumière de ce tableau épidémiologique et socio-économique, les missions de l'assistante médicale en Martinique prennent une dimension particulière. Voici les compétences contextualisées les plus importantes à développer.</p>
+
+  <div class="two-col" style="margin-bottom:1.2rem;">
+    <div class="radar-section">
+      <h3>🎯 Radar de compétences contextualisées — Martinique</h3>
+      <div class="chart-wrap-lg">
+        <canvas id="radarChart"></canvas>
+      </div>
+      <div class="chart-source">Compétences prioritaires identifiées au regard du profil épidémiologique local</div>
+    </div>
+    <div>
+      <div class="cards-grid" style="gap:0.9rem;">
+        <div class="role-card">
+          <span class="tag">Pathologies chroniques</span>
+          <h4>Suivi des ALD & polypathologies</h4>
+          <p>Face à la prévalence élevée du diabète et de l'HTA, l'AM doit maîtriser la prise systématique des constantes, la mise à jour des dossiers ALD et l'orientation vers les protocoles de soins pluriprofessionnels.</p>
+        </div>
+        <div class="role-card" style="border-left-color:var(--warning);">
+          <span class="tag" style="color:var(--warning);">Précarité & accès aux droits</span>
+          <h4>Détection & orientation sociale</h4>
+          <p>Avec 32 % de taux de pauvreté, l'AM-A doit identifier les patients sans couverture, les orienter vers le CCAS, activer la CSS, gérer le tiers payant intégral et la facturation sans reste à charge.</p>
+        </div>
+        <div class="role-card" style="border-left-color:var(--coral);">
+          <span class="tag" style="color:var(--coral);">Prévention ciblée</span>
+          <h4>Dépistages & vaccination</h4>
+          <p>L'AM Clinique porte le volet prévention : carnet vaccinal, campagnes de dépistage (sein, colorectal, prostate), éducation thérapeutique (ETP) et activité physique adaptée (APA).</p>
+        </div>
+        <div class="role-card" style="border-left-color:var(--purple);">
+          <span class="tag" style="color:var(--purple);">Risques environnementaux</span>
+          <h4>Veille sanitaire locale</h4>
+          <p>Connaître les risques spécifiques : dengue, sargasses, chlordécone, brume de sable. Savoir identifier les symptômes et orienter les patients vers les ressources appropriées.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-teal">
+    <div class="alert-icon">💡</div>
+    <div>
+      <p><strong>Synthèse opérationnelle :</strong> En Martinique, chaque consultation de médecine générale est une opportunité de dépistage, de prévention et d'accès aux droits. L'AM est la gardienne de la qualité du parcours patient. Son rôle dépasse la simple aide administrative ou clinique : elle est un maillon essentiel de la stratégie de santé publique du territoire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9 : SYNTHÈSE ===== -->
+<section id="s9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div>
+      <h2>Synthèse — Ce qu'il faut retenir</h2>
+      <div class="subtitle">Problèmes · Enjeux · Actions prioritaires pour l'AM</div>
+    </div>
+  </div>
+
+  <div class="synthesis-grid" style="margin-bottom:1.5rem;">
+    <div class="synth-card problems">
+      <h4>⚠️ Problèmes identifiés</h4>
+      <ul>
+        <li>Population en déclin et vieillissement accéléré</li>
+        <li>Diabète 2× métropole, HTA 1,6× métropole</li>
+        <li>1/3 de la population renonce aux soins</li>
+        <li>Taux de pauvreté 3× supérieur à la métropole</li>
+        <li>31 communes sur 34 en désert médical</li>
+        <li>Spécialistes 25% moins nombreux</li>
+        <li>Participation aux dépistages insuffisante</li>
+        <li>Risques environnementaux spécifiques (chlordécone, dengue, sargasses)</li>
+      </ul>
+    </div>
+    <div class="synth-card challenges">
+      <h4>🎯 Enjeux pour le cabinet médical</h4>
+      <ul>
+        <li>Gérer une patientèle chronique lourde et vieillissante</li>
+        <li>Réduire le renoncement aux soins par l'information</li>
+        <li>Optimiser le temps médical par la délégation</li>
+        <li>Assurer l'accès aux droits pour les patients précaires</li>
+        <li>Maintenir des dossiers patients complets et à jour</li>
+        <li>Participer à la prévention et aux dépistages</li>
+        <li>Coordonner avec les partenaires sociaux (CCAS, CAF)</li>
+        <li>Assurer la veille sanitaire environnementale</li>
+      </ul>
+    </div>
+    <div class="synth-card actions">
+      <h4>✅ Actions prioritaires pour l'AM</h4>
+      <ul>
+        <li>Prise systématique TA + IMC + glycémie si indiquée</li>
+        <li>Mise à jour rigoureuse du dossier médical numérique</li>
+        <li>Vérifier couverture sociale à chaque visite</li>
+        <li>Proposer déclaration médecin traitant aux patients sans MT</li>
+        <li>Activer Mon Espace Santé pour tous les patients</li>
+        <li>Sensibiliser aux dépistages organisés</li>
+        <li>Identifier les situations de vulnérabilité sociale</li>
+        <li>Connaître les signes cliniques des arboviroses</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">📊 Tableau de bord synthétique — Indicateurs clés de santé en Martinique vs Métropole</div>
+    <div class="chart-wrap-lg">
+      <canvas id="dashChart"></canvas>
+    </div>
+    <div class="chart-source">Sources cumulées : INSEE, Santé Publique France, CNOM, ARS Martinique — 2023–2025</div>
+  </div>
+
+  <div class="insight">
+    <h4>📚 Message de clôture du Chapitre 1</h4>
+    <p>Vous travaillez dans un territoire avec des enjeux sanitaires majeurs et une population qui a besoin de soins complexes et bien coordonnés. Votre rôle d'assistante médicale n'est pas celui d'une simple secrétaire : vous êtes un maillon stratégique du système de santé martiniquais. Chaque patient accueilli, chaque dossier mis à jour, chaque dépistage proposé, chaque droit activé représente une contribution concrète à la santé de votre territoire. Le Chapitre 2 abordera l'organisation du système de santé en Martinique : les acteurs, les structures, les parcours et les outils numériques de coordination.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <div style="background:white;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(13,31,60,0.07);margin-top:1.5rem;">
+    <h4 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:1rem;">📚 Sources & Références officielles</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0.6rem;">
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>INSEE Flash Martinique n°207 (2024)</strong> — Bilan démographique, estimations de population 2023–2025
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>Santé Publique France — Baromètre Santé 2024</strong> — Diabète, HTA, santé mentale, comportements en Martinique
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>INSEE Analyses Martinique n°46 (2021)</strong> — État de santé de la population 2019 — Limitations, renoncement
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>Santé Publique France (2024)</strong> — Survie des personnes atteintes de cancer en Martinique 2008–2018
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>ARS Martinique — Zonage médecins (oct. 2023)</strong> — ZIP, ZAC, densité et déserts médicaux
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>CNOM Atlas démographique médical 2025</strong> — Densité médecins généralistes par région
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>ARS Martinique — PILA (mars 2026)</strong> — Plan intégré de lutte contre les arboviroses
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>POSS Martinique / INSEE (2023)</strong> — Panorama de la pauvreté, indicateurs socio-économiques
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>ARS Martinique — PRNS</strong> — Programme Régional Nutrition Santé — Prévalences chroniques
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);padding:0.5rem;background:var(--sky);border-radius:6px;">
+        <strong>Santé Publique France — Données épidémiologiques diabète</strong> — Incidence régionale 2015–2017
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="guide-footer">
+  <strong>ElodiaTech</strong> · Guide de Formation Opérationnelle — Assistante Médicale · IDCC 1147 · Chapitre 1 / Enjeux Sanitaires en Martinique
+  &nbsp;|&nbsp; contact@elodiatech.fr &nbsp;|&nbsp; Données : INSEE, Santé Publique France, ARS Martinique — 2023–2025
+</div>
+
+<script>
+Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+Chart.defaults.color = '#6b7a8d';
+
+const navy = '#0d1f3c';
+const teal = '#0e8c8c';
+const tealL = '#12b3b3';
+const coral = '#e85d3a';
+const gold = '#d4a017';
+const danger = '#c0392b';
+const warning = '#e67e22';
+const success = '#27ae60';
+const purple = '#7c3aed';
+
+// 1. Population Chart
+new Chart(document.getElementById('popChart'), {
+  type: 'line',
+  data: {
+    labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+    datasets: [{
+      label: 'Population Martinique',
+      data: [383000, 380000, 375000, 370000, 366000, 362000, 361000, 357000, 360600, 349900, 355500],
+      borderColor: teal,
+      backgroundColor: 'rgba(14,140,140,0.1)',
+      borderWidth: 2.5,
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: teal,
+      pointRadius: 3,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: {
+      callbacks: { label: ctx => ' ' + ctx.parsed.y.toLocaleString('fr-FR') + ' hab' }
+    }},
+    scales: {
+      y: { 
+        min: 340000, max: 395000,
+        ticks: { callback: v => (v/1000).toFixed(0)+'k' },
+        grid: { color: '#e8edf5' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 2. Age Structure
+new Chart(document.getElementById('ageChart'), {
+  type: 'bar',
+  data: {
+    labels: ['0–14 ans','15–29 ans','30–44 ans','45–59 ans','60–74 ans','75 ans +'],
+    datasets: [
+      {
+        label: 'Martinique',
+        data: [13, 15, 15, 18, 24, 15],
+        backgroundColor: 'rgba(14,140,140,0.8)',
+        borderRadius: 4,
+      },
+      {
+        label: 'France métropole',
+        data: [17, 17, 18, 19, 17, 12],
+        backgroundColor: 'rgba(13,31,60,0.25)',
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { 
+      legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.y + ' %' } }
+    },
+    scales: {
+      y: { 
+        ticks: { callback: v => v + '%' },
+        grid: { color: '#e8edf5' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 3. Chômage
+new Chart(document.getElementById('chomageChart'), {
+  type: 'bar',
+  data: {
+    labels: ['France métropo.','Guadeloupe','Martinique','La Réunion','Guyane'],
+    datasets: [{
+      data: [7.4, 19.5, 12.3, 20.3, 22.1],
+      backgroundColor: ['rgba(39,174,96,0.8)', 'rgba(231,76,60,0.7)', 'rgba(230,126,34,0.8)', 'rgba(231,76,60,0.7)', 'rgba(231,76,60,0.9)'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.x + ' %' } } },
+    scales: {
+      x: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 4. Pauvreté
+new Chart(document.getElementById('pauvChart'), {
+  type: 'bar',
+  data: {
+    labels: ['< 30 ans','30–39 ans','40–49 ans','50–59 ans','60–74 ans','75 ans +'],
+    datasets: [
+      {
+        label: 'Martinique',
+        data: [45.2, 38, 32, 28, 21.9, 26],
+        backgroundColor: 'rgba(192,57,43,0.8)',
+        borderRadius: 4,
+      },
+      {
+        label: 'France métropo.',
+        data: [22, 17, 14, 12, 9, 11],
+        backgroundColor: 'rgba(13,31,60,0.2)',
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.y + ' %' } } },
+    scales: {
+      y: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 5. Maladies chroniques comparatif
+new Chart(document.getElementById('chronChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Diabète (%)', 'HTA (%)', 'Obésité (%)', 'Surpoids+Obésité (%)', 'Sédentarité (%)'],
+    datasets: [
+      {
+        label: 'Martinique',
+        data: [12, 31.5, 20, 53, 83],
+        backgroundColor: 'rgba(231,76,60,0.85)',
+        borderRadius: 5,
+      },
+      {
+        label: 'France métropole',
+        data: [5.3, 20, 14, 47, 69],
+        backgroundColor: 'rgba(13,31,60,0.25)',
+        borderRadius: 5,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+    scales: {
+      y: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' }, max: 95 },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 6. Diabète incidence
+new Chart(document.getElementById('diabChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Martinique','Occitanie','PACA','Île-de-F.','Pays de Loire','Normandie','Guadeloupe','La Réunion','Guyane'],
+    datasets: [{
+      label: 'Incidence diabète / 100k pers-années',
+      data: [24.0, 21.9, 21.8, 19.5, 16.4, 17.6, 14.9, 16.5, 6.2],
+      backgroundColor: [
+        'rgba(192,57,43,0.9)', 'rgba(231,76,60,0.7)', 'rgba(230,126,34,0.7)',
+        'rgba(41,128,185,0.5)', 'rgba(41,128,185,0.5)', 'rgba(41,128,185,0.5)',
+        'rgba(41,128,185,0.5)', 'rgba(41,128,185,0.5)', 'rgba(39,174,96,0.6)'
+      ],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#e8edf5' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 7. Facteurs de risque
+new Chart(document.getElementById('risqueChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'Sédentarité (< OMS)',
+      'Surpoids/Obésité',
+      'HTA déclarée',
+      'Diabète 18–79 ans',
+      'Obésité seule',
+      'Limitation activité (santé)',
+      'Couverture santé perçue "mauvaise"',
+      'Renonce soins (financier)'
+    ],
+    datasets: [{
+      label: 'Martinique (%)',
+      data: [83, 53, 31.5, 12, 20, 33, 45, 33],
+      backgroundColor: [
+        'rgba(192,57,43,0.8)', 'rgba(230,126,34,0.8)', 'rgba(192,57,43,0.8)',
+        'rgba(192,57,43,0.9)', 'rgba(230,126,34,0.7)', 'rgba(124,58,237,0.7)',
+        'rgba(212,160,23,0.8)', 'rgba(192,57,43,0.7)'
+      ],
+      borderRadius: 5,
+    }, {
+      label: 'Métropole (%)',
+      data: [69, 47, 20, 5.3, 14, 20, 29, 20],
+      backgroundColor: 'rgba(13,31,60,0.15)',
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' } },
+      y: { grid: { display: false } }
+    },
+    indexAxis: 'y'
+  }
+});
+
+// 8. Densité médecins
+new Chart(document.getElementById('densiteChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Guadeloupe','Martinique','La Réunion','France métropo.','Guyane'],
+    datasets: [{
+      label: 'MG pour 100 000 hab (2025)',
+      data: [149.4, 135.8, 141.7, 117.21, 101.2],
+      backgroundColor: [
+        'rgba(14,140,140,0.7)', 'rgba(14,140,140,0.9)', 'rgba(14,140,140,0.7)',
+        'rgba(41,128,185,0.6)', 'rgba(192,57,43,0.7)'
+      ],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { 
+      legend: { display: false },
+      annotation: { annotations: {
+        line1: { type: 'line', yMin: 117.21, yMax: 117.21, borderColor: navy, borderDash: [6,3], label: { content: 'Moy. nationale', enabled: true } }
+      }}
+    },
+    scales: {
+      y: { min: 80, max: 165, grid: { color: '#e8edf5' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 9. Cancer
+new Chart(document.getElementById('cancerChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Prostate (H)','Sein (F)','Colorectal','Col utérus','Autres'],
+    datasets: [{
+      data: [52, 30, 10, 6, 2],
+      backgroundColor: [danger, '#e91e8c', warning, purple, '#adb5bd'],
+      borderWidth: 2,
+      borderColor: 'white',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12 } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ' : ' + ctx.parsed + ' %' } }
+    },
+    cutout: '55%',
+  }
+});
+
+// 10. Freins soins
+new Chart(document.getElementById('freinsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Coût des soins', 'Délais d\'attente', 'Problème d\'accès géographique', 'Manque de temps', 'Pas de médecin traitant', 'Autres raisons'],
+    datasets: [{
+      label: '% de personnes concernées',
+      data: [22, 18, 12, 9, 8, 7],
+      backgroundColor: [danger, warning, teal, '#adb5bd', navy, '#a8d8ea'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' } },
+      x: { grid: { display: false }, ticks: { maxRotation: 30 } }
+    }
+  }
+});
+
+// 11. RADAR
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: [
+      'Gestion\nchrono.',
+      'Accès\naux droits',
+      'Prévention\n& dépistage',
+      'Risques\nenviro.',
+      'Coordination\nmédico-soc.',
+      'Dossier\nnumérique',
+      'Accueil\npatient précaire',
+      'Facturation\n& rejets'
+    ],
+    datasets: [
+      {
+        label: 'Priorité contextuelle Martinique',
+        data: [95, 90, 88, 75, 85, 80, 88, 82],
+        borderColor: teal,
+        backgroundColor: 'rgba(14,140,140,0.15)',
+        pointBackgroundColor: teal,
+        borderWidth: 2.5,
+        pointRadius: 4,
+      },
+      {
+        label: 'Niveau standard national',
+        data: [70, 60, 70, 30, 60, 65, 55, 70],
+        borderColor: 'rgba(13,31,60,0.3)',
+        backgroundColor: 'rgba(13,31,60,0.05)',
+        pointBackgroundColor: navy,
+        borderWidth: 1.5,
+        pointRadius: 3,
+        borderDash: [4,4],
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        ticks: { stepSize: 25, display: false },
+        grid: { color: 'rgba(13,31,60,0.1)' },
+        pointLabels: { font: { size: 10, family: 'Source Sans 3' } }
+      }
+    }
+  }
+});
+
+// 12. Dashboard synthèse
+new Chart(document.getElementById('dashChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'Diabète\n(adultes)', 'HTA\n(adultes)', 'Obésité\n(adultes)', 'Pauvreté\n(pop. gén.)',
+      'Chômage', 'Renoncement\nsoins', 'Sédentarité', 'Communes\ndésert médical'
+    ],
+    datasets: [
+      {
+        label: 'Martinique (%)',
+        data: [12, 31.5, 20, 32, 12.3, 33, 83, 91],
+        backgroundColor: 'rgba(14,140,140,0.85)',
+        borderRadius: 5,
+      },
+      {
+        label: 'Métropole / Référence (%)',
+        data: [5.3, 20, 14, 14, 7.4, 20, 69, 30],
+        backgroundColor: 'rgba(13,31,60,0.2)',
+        borderRadius: 5,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12, padding: 20 } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.y + ' %' } }
+    },
+    scales: {
+      y: { ticks: { callback: v => v + '%' }, grid: { color: '#e8edf5' }, max: 100 },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
